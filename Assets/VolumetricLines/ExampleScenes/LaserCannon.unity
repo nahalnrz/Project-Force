@@ -308,13 +308,13 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_GameObject: {fileID: 461319145}
-  m_LocalRotation: {x: 0.19958635, y: -0.33439055, z: 0.07268659, w: 0.9181857}
-  m_LocalPosition: {x: 256, y: 193, z: -295}
+  m_LocalRotation: {x: 0.1927687, y: 0.88683105, z: -0.08920398, w: 0.41038233}
+  m_LocalPosition: {x: -117, y: 252, z: 249}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 18.447, y: 133.02501, z: 16.454}
 --- !u!1 &488418016
 GameObject:
   m_ObjectHideFlags: 0
