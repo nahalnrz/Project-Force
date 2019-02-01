@@ -32,7 +32,7 @@ public class DroidBehavior : MonoBehaviour {
 
         // This section finds the player and always orients the droid in the direction of the player
         /***************!!!! this should change to player!!!*/
-        player = GameObject.Find("Lightsaber_new");
+        player = GameObject.Find("Camera (eye)");
 
         if (player)
         {
