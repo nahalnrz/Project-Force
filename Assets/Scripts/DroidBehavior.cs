@@ -65,6 +65,7 @@ public class DroidBehavior : MonoBehaviour {
         //test Explosion
         if (Input.GetKeyDown(KeyCode.Alpha1)) {
             Explosion.SetActive(true);
+            inPosition = false;
             this.gameObject.AddComponent<Rigidbody>().useGravity = true;
             audioSource[2].Play();
             Destroy(this.gameObject,3);
@@ -84,6 +85,7 @@ public class DroidBehavior : MonoBehaviour {
         //This section checks if a droid has been hit more than hitLimit number of times
         if (hitCounter > hitLimit) {
             Explosion.SetActive(true);
+            inPosition = false;
             this.gameObject.AddComponent<Rigidbody>().useGravity = true;
             audioSource[2].Play();
             Destroy(this.gameObject,3);

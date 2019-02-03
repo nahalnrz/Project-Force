@@ -26,6 +26,7 @@ public class trainingManager : MonoBehaviour {
 
         if (!isDroid) {
             GameObject.Instantiate(trainingDroidPrefab, spawnSpots[Random.Range(1,4)].transform.position, spawnSpots[Random.Range(0, 3)].transform.rotation);
+            GameObject.Find("Training Droid(Clone)").GetComponent<DroidBehavior>().inPosition = true;
         }
     }
 
