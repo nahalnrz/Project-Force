@@ -19,7 +19,6 @@ public class ShotScript : MonoBehaviour {
     void Update () {
 
         rig.velocity = transform.TransformDirection(Vector3.forward * speed);
-        //this.gameObject.transform.position += transform.forward * 7.0f * Time.smoothDeltaTime;
         Destroy(this.gameObject, lifeTime);
     }
 
@@ -27,7 +26,6 @@ public class ShotScript : MonoBehaviour {
     {
         if (other.tag == "lightSaber")
         {
-            //Debug.Log("hit");
             this.gameObject.transform.Rotate(0,180,0);
             //GameObject parentDroid = GameObject.FindGameObjectWithTag("Droid");
             //Vector3 Direction = this.gameObject.transform.position - parentDroid.transform.position;

@@ -7,6 +7,9 @@ TagManager:
   - Beam
   - Droid
   - lightSaber
+  - FxTemporaire
+  - projectile
+  - LSBox
   layers:
   - Default
   - TransparentFX
