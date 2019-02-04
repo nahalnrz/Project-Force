@@ -17,6 +17,13 @@ public class ShotScript : MonoBehaviour {
     }
 
     void Update () {
+        player = GameObject.Find("Camera (eye)");
+        if (player.GetComponent<PlayerManager>().isShield) {
+            this.gameObject.GetComponent<Collider>().isTrigger = false;
+        }
+        else {
+            this.gameObject.GetComponent<Collider>().isTrigger = true;
+        }
 
         rig.velocity = transform.TransformDirection(Vector3.forward * speed);
         Destroy(this.gameObject, lifeTime);
@@ -34,6 +41,13 @@ public class ShotScript : MonoBehaviour {
             //transform.position = Vector3.MoveTowards(transform.position, GameObject.FindWithTag("Droid").transform.position, speed*Time.deltaTime);
             //this.gameObject.transform.Rotate(Direction.x,Direction.y,Direction.z);
             //Destroy(this.gameObject.transform.parent, lifeTime);
+        }
+    }
+    private void OnCollisionEnter(Collision collision) {
+        if (collision.collider.tag == "Shield") {
+
+            Debug.Log("Hitting shield");
+            this.gameObject.transform.Rotate(0, 180, 0);
         }
     }
 }

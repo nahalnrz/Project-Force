@@ -35,19 +35,17 @@ public class Belt : MonoBehaviour {
     private void OnTriggerStay(Collider other) {
 
         if (isMounted) {
-            /*** here you need to add the trigger pressing condition for the controller */
-            if (other.name == "Controller (left)") {
+            if (other.name == "Controller (left)" && controller_left.GetComponent<SteamVR_TrackedController>().triggerPressed) {
                 controller_left.GetComponent<controllerManager>().lightsaberActivate = true;
                 lightsaber_belt.SetActive(false);
             }
-            if (other.name == "Controller (right)") {
+            if (other.name == "Controller (right)"&& controller_right.GetComponent<SteamVR_TrackedController>().triggerPressed) {
                 controller_right.GetComponent<controllerManager>().lightsaberActivate = true;
                 lightsaber_belt.SetActive(false);
             }
         }
-        /*** here you need to add the trigger pressing condition for the controller */
         if(!isMounted){
-            if (other.name == "Controller (left)") {
+            if (other.name == "Controller (left)" && controller_left.GetComponent<SteamVR_TrackedController>().triggerPressed) {
                 if (!controller_left.GetComponent<controllerManager>().isBeamActive) {
                     controller_left.GetComponent<controllerManager>().lightsaberActivate = false;
                     lightsaber_belt.SetActive(true);
@@ -57,7 +55,7 @@ public class Belt : MonoBehaviour {
                     Debug.Log("Can not mount lightsaber to belt, deactivate beam first!");
                 }
             }
-            if (other.name == "Controller (right)") {
+            if (other.name == "Controller (right)" && controller_right.GetComponent<SteamVR_TrackedController>().triggerPressed) {
                 if (!controller_right.GetComponent<controllerManager>().isBeamActive) {
                     controller_right.GetComponent<controllerManager>().lightsaberActivate = false;
                     lightsaber_belt.SetActive(true);

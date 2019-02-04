@@ -35,8 +35,6 @@ public class lightSaberBehavior : MonoBehaviour {
             playSound2 = false;
             playSound1 = true;
         }
-
-
 	}
 
     private void OnTriggerEnter(Collider other)

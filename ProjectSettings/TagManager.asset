@@ -10,6 +10,10 @@ TagManager:
   - FxTemporaire
   - projectile
   - LSBox
+  - P2
+  - P1
+  - Projectile
+  - Shield
   layers:
   - Default
   - TransparentFX

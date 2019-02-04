@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+
+
 public class controllerManager : MonoBehaviour {
 
     public bool lightsaberActivate;
@@ -10,6 +12,7 @@ public class controllerManager : MonoBehaviour {
     public GameObject lightsaber;
     public GameObject beam;
     public GameObject model;
+    public GameObject endPosition;
 
     public GameObject[] healColliders;
     public bool[] healSequence;
@@ -32,8 +35,23 @@ public class controllerManager : MonoBehaviour {
 	}
 	
 	void Update () {
-        
-        //audioSource[2].Play();
+
+        //this part updates the isBeamActive boolean which is sent to beltScript and sets beam active if controller is gripped
+        if (beam.activeSelf) {
+            isBeamActive = true;
+        }
+        else {
+            isBeamActive = false;
+        }
+
+        if (this.gameObject.GetComponent<SteamVR_TrackedController>().gripped) {
+            if (isBeamActive) {
+                LightsaberOn();
+            }
+            else {
+                LightsaberOff();
+            }
+        }
 
         //receiving msg from belt script about mounting or dismounting the lightsaber
         if (lightsaberActivate) {
@@ -44,11 +62,8 @@ public class controllerManager : MonoBehaviour {
             lightsaber.SetActive(false);
             model.SetActive(true);
         }
-        //receiving message from playerManager script about health
-        if (lowPower) {
-            /**Here you should add code for both controllers to rumble for a certain amount of time**/
-        }
 
+        /*This part has to be added for the collision based!!!*/
         //this part checks for the heal sequence collisions
         for (int i = 0; i<healSequence.Length; i++) {
             if (healSequence[i] == true) {
@@ -57,11 +72,22 @@ public class controllerManager : MonoBehaviour {
         }
         if(sequenceCount == healSequence.Length) {
             GameObject.Find("Camera (eye)").GetComponent<PlayerManager>().healthCnt=200;
+            GameObject.Find("lifeOrb").GetComponent<Renderer>().material.color = Color.cyan;
+        }
+
+        //this part controlls the lightning behavior of the controller
+        if (this.gameObject.GetComponent<SteamVR_TrackedController>().padPressed) {
+            RaycastHit hit;
+
+            if (Physics.Raycast(new Ray(gameObject.transform.position, gameObject.transform.forward), out hit)) {
+
+                endPosition.transform.position = hit.point;
+//**Add the effect for the object being hit probably getting info from the hit of the laser pointer???**/                
+            }
         }
     }
 
 
-    /****if controller grip is pressed one of these functions should be called ****/
     public void LightsaberOn() {
         beam.SetActive(true);
         audioSource[0].Play();
