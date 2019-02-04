@@ -125,22 +125,22 @@ Material:
     - _outThickness08: 0
     - _outThickness09: 0
     m_Colors:
-    - _CollisionPoint00: {r: -0.06472978, g: -0.15999736, b: 2.493242, a: 0}
-    - _CollisionPoint01: {r: -0.064730935, g: -0.15999733, b: 2.493242, a: 0}
-    - _CollisionPoint02: {r: -0.06473148, g: -0.15999733, b: 2.493242, a: 0}
-    - _CollisionPoint03: {r: -0.06473148, g: -0.15999733, b: 2.493242, a: 0}
-    - _CollisionPoint04: {r: -0.06473144, g: -0.15999733, b: 2.493242, a: 0}
+    - _CollisionPoint00: {r: 0, g: 0, b: 0, a: 0}
+    - _CollisionPoint01: {r: 0, g: 0, b: 0, a: 0}
+    - _CollisionPoint02: {r: 0, g: 0, b: 0, a: 0}
+    - _CollisionPoint03: {r: 0, g: 0, b: 0, a: 0}
+    - _CollisionPoint04: {r: 0, g: 0, b: 0, a: 0}
     - _CollisionPoint05: {r: 0, g: 0, b: 0, a: 0}
     - _CollisionPoint06: {r: 0, g: 0, b: 0, a: 0}
     - _CollisionPoint07: {r: 0, g: 0, b: 0, a: 0}
     - _CollisionPoint08: {r: 0, g: 0, b: 0, a: 0}
     - _CollisionPoint09: {r: 0, g: 0, b: 0, a: 0}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _Color00: {r: 0.34069067, g: 0.6820202, b: 0.8301887, a: 1}
-    - _Color01: {r: 0.34069067, g: 0.6820202, b: 0.8301887, a: 1}
-    - _Color02: {r: 0.34069067, g: 0.6820202, b: 0.8301887, a: 1}
-    - _Color03: {r: 0.34069067, g: 0.6820202, b: 0.8301887, a: 1}
-    - _Color04: {r: 0.34069067, g: 0.6820202, b: 0.8301887, a: 1}
+    - _Color00: {r: 0, g: 0, b: 0, a: 0}
+    - _Color01: {r: 0, g: 0, b: 0, a: 0}
+    - _Color02: {r: 0, g: 0, b: 0, a: 0}
+    - _Color03: {r: 0, g: 0, b: 0, a: 0}
+    - _Color04: {r: 0, g: 0, b: 0, a: 0}
     - _Color05: {r: 0, g: 0, b: 0, a: 0}
     - _Color06: {r: 0, g: 0, b: 0, a: 0}
     - _Color07: {r: 0, g: 0, b: 0, a: 0}

@@ -9,9 +9,11 @@ public class PlayerManager : MonoBehaviour {
     public int healLimit2;
     public int[] levelCounter = {0,0,0,0,0};
 
-    public float timer;
+    private float timer;
     public float timeLimit;
     public float timeLimit1;
+    private float shieldTimer;
+    public float shieldLim;
 
     private bool isMounted;
     private bool lowPower;
@@ -232,25 +234,36 @@ public class PlayerManager : MonoBehaviour {
 
         //this part controlls the shield and heal effects
         if (healthCnt <= healLimit1) {
-            lifeOrb.GetComponent<Renderer>().material.color = Color.yellow;
+            lifeOrb.GetComponent<Renderer>().sharedMaterial.color = Color.yellow;
         }
         if (healthCnt <= healLimit2) {
-            lifeOrb.GetComponent<Renderer>().material.color = Color.red;
+            lifeOrb.GetComponent<Renderer>().sharedMaterial.color = Color.red;
         }
         if (healthCnt >= 150) {
-            lifeOrb.GetComponent<Renderer>().material.color = Color.cyan;
+            lifeOrb.GetComponent<Renderer>().sharedMaterial.color = Color.cyan;
         }
+
+        isShield = lifeOrb.GetComponent<ShieldScript>().isShield;
+        Debug.Log(isShield);
         if (shield.activeSelf) {
-            isShield = true;
+            //isShield = true;
+            shieldTimer += Time.deltaTime;
+            if (shieldTimer > shieldLim) {
+                shield.SetActive(false);
+            }
         }
         else {
             isShield = false;
         }
         if (isShield) {
+            shield.SetActive(true);
             shield.GetComponent<AudioSource>().Play();
+            shield.GetComponent<ParticleSystem>().Play();
         }
         else {
+            shield.SetActive(false);
             shield.GetComponent<AudioSource>().Stop();
+            shield.GetComponent<ParticleSystem>().Stop();
         }
 
     }

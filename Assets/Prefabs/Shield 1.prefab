@@ -322,7 +322,7 @@ MonoBehaviour:
       m_Mode: 0
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
-    speed: 0
+    speed: 0.02
   presetIndex: 0
   mat: {fileID: 2100000, guid: e674b7148b387504d9c6b3b6317aa629, type: 2}
   ese:

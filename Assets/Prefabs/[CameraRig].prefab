@@ -4603,9 +4603,9 @@ MonoBehaviour:
   healLimit1: 0
   healLimit2: 0
   levelCounter: 0000000000000000000000000000000000000000
-  timer: 0
   timeLimit: 3
   timeLimit1: 0.5
+  shieldLim: 0
   level1: 1
   level2: 0
   level3: 0
