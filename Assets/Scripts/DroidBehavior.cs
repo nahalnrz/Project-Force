@@ -10,6 +10,7 @@ public class DroidBehavior : MonoBehaviour {
     private bool isHalfLife;
     private bool isDestroyed;
     public bool[] state = {false,false,false,false,false};
+    public bool isLightning;
 
     public float rotationSpeed;
     private float timer;
@@ -109,7 +110,13 @@ public class DroidBehavior : MonoBehaviour {
             audioSource[2].Play();
             Destroy(this.gameObject,3);
         }
-
+        if (isLightning) {
+            this.gameObject.AddComponent<Rigidbody>().useGravity = true;
+            inPosition = false;
+            isDestroyed = true;
+            audioSource[2].Play();
+            Destroy(this.gameObject, 3);
+        }
         //This part turns the particle system off after some time
         if (isParticleOn) {
             particleTimer += Time.deltaTime;
@@ -147,6 +154,12 @@ public class DroidBehavior : MonoBehaviour {
         if (other.name == ("door4")) {
             state[4] = true;
         }
+        if (other.tag == "End") {
+            audioSource[1].Play();
+            parSys.Play();
+            isParticleOn = true;
+        }
+
     }
 
     private void OnTriggerExit(Collider other) {

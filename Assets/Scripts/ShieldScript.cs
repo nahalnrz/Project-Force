@@ -12,16 +12,18 @@ public class ShieldScript : MonoBehaviour {
 	
 
 	void Update () {
-		
+
+        Shield.GetComponent<PlayerManager>().isShield = isShield;
+        //Debug.Log(Shield.GetComponent<PlayerManager>().isShield);
 	}
     private void OnTriggerEnter(Collider other) {
-        if (other.name == "Cube") {
+        if (other.name == "Controller (right)" || other.name == "Controller (left)") {
             isShield = true;
         }
 
     }
     private void OnTriggerExit(Collider other) {
-        if (other.name == "Cube") {
+        if (other.name == "Controller (right)" || other.name == "Controller (left)") {
             isShield = false;
         }
 

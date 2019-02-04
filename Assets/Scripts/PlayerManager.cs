@@ -100,13 +100,15 @@ public class PlayerManager : MonoBehaviour {
         if (level2) {
             if (!isSpawned && checkState()) {
                 if (levelCounter[0] == 0) {
-                    int temp = randGen(0,0);
+                    int rand = Random.Range(1, 4);
+                    randGen2(rand);
+                    //int temp = randGen(0,0);
                     //GameObject.Instantiate(droidPrefab, levelObjects[temp].transform.position + new Vector3(-2f, 0, -2f), levelObjects[temp].transform.rotation);
                     //GameObject.Instantiate(droidPrefab, levelObjects[temp].transform.position + new Vector3(2f, 0, 2f), levelObjects[temp].transform.rotation);
                     for (int i = 0; i < 2; i++) {
                         GameObject.Instantiate(droidPrefab, levelObjects[temp].transform.position + new Vector3(2f * i, 0, 2f * i), levelObjects[temp].transform.rotation);
                     }
-                    int temp1 = randGen(temp,0);
+                    //int temp1 = randGen(temp,0);
                     //GameObject.Instantiate(droidPrefab, levelObjects[temp].transform.position + new Vector3(2f, 0, 2f), levelObjects[temp].transform.rotation);
                     for (int i = 0; i < 2; i++) {
                         GameObject.Instantiate(droidPrefab, levelObjects[temp1].transform.position + new Vector3(2f * i, 0, 2f * i), levelObjects[temp].transform.rotation);
@@ -117,13 +119,15 @@ public class PlayerManager : MonoBehaviour {
                     dispatch = false;
                 }
                 else if (levelCounter[0] == 2) {
-                    int temp = randGen(0,0);
+                    int rand = Random.Range(1, 4);
+                    randGen2(rand);
+                    //int temp = randGen(0,0);
                     //GameObject.Instantiate(droidPrefab, levelObjects[temp].transform.position + new Vector3(-2f, 0, -2f), levelObjects[temp].transform.rotation);
                     //GameObject.Instantiate(droidPrefab, levelObjects[temp].transform.position + new Vector3(2f, 0, 2f), levelObjects[temp].transform.rotation);
                     for (int i = 0; i < 2; i++) {
                         GameObject.Instantiate(droidPrefab, levelObjects[temp].transform.position + new Vector3(2f * i, 0, 2f * i), levelObjects[temp].transform.rotation);
                     }
-                    int temp1 = randGen(temp,0);
+                    //int temp1 = randGen(temp,0);
                     for (int i = 0; i < 2; i++) {
                         GameObject.Instantiate(droidPrefab, levelObjects[temp1].transform.position + new Vector3(2f * i, 0, 2f * i), levelObjects[temp].transform.rotation);
                     }
@@ -154,63 +158,36 @@ public class PlayerManager : MonoBehaviour {
         }
 
         if (level3) {
-
-            //int rand = Random.Range(1, 4);
-            //switch (rand){
-            //    case 1:
-            //        temp = list1[0];
-            //        temp1 = list1[1];
-            //        temp2 = list1[2];
-            //        break;
-            //    case 2:
-            //        temp = list2[0];
-            //        temp1 = list2[0];
-            //        temp2 = list2[2];
-            //        break;
-            //    case 3:
-            //        temp = list3[0];
-            //        temp1 = list3[1];
-            //        temp2 = list3[2];
-            //        break;
-            //    case 4:
-            //        temp = list4[0];
-            //        temp1 = list4[1];
-            //        temp2 = list4[2];
-            //        break;
-            //    default:
-            //        temp = list4[0];
-            //        temp1 = list4[1];
-            //        temp2 = list4[2];
-            //        break;
-            //}
             if ((!isSpawned && checkState())) {
                 if (levelCounter[0] == 0) {
 
-                    int temp = randGen(0,0);
-                    GameObject.Instantiate(droidPrefab, levelObjects[temp].transform.position + new Vector3(-1.5f, 0, -1.5f), levelObjects[temp].transform.rotation);
-                    GameObject.Instantiate(droidPrefab, levelObjects[temp].transform.position + new Vector3(1.5f, 0, 1.5f), levelObjects[temp].transform.rotation);
-                    int temp1 = randGen(temp, 0);
-                    GameObject.Instantiate(droidPrefab, levelObjects[temp1].transform.position + new Vector3(-1.5f, 0, -1.5f), levelObjects[temp1].transform.rotation);
-                    GameObject.Instantiate(droidPrefab, levelObjects[temp1].transform.position + new Vector3(1.5f, 0, 1.5f), levelObjects[temp1].transform.rotation);
-                    int temp2 = randGen(temp1, temp);
-                    GameObject.Instantiate(droidPrefab, levelObjects[temp2].transform.position + new Vector3(-2f, 0, -2f), levelObjects[temp2].transform.rotation);
-                    GameObject.Instantiate(droidPrefab, levelObjects[temp2].transform.position + new Vector3(2f, 0, 2f), levelObjects[temp2].transform.rotation);
-                    Debug.Log(temp);
-                    Debug.Log(temp1);
-                    Debug.Log(temp2);
+                    int rand = Random.Range(1, 4);
+                    randGen2(rand);
+                    for (int i = 0; i < 2; i++) {
+                        GameObject.Instantiate(droidPrefab, levelObjects[temp].transform.position + new Vector3(2f * i, 0, 2f * i), levelObjects[temp].transform.rotation);
+                    }
+                    for (int i = 0; i < 2; i++) {
+                        GameObject.Instantiate(droidPrefab, levelObjects[temp1].transform.position + new Vector3(2f * i, 0, 2f * i), levelObjects[temp1].transform.rotation);
+                    }
+                    for (int i = 0; i < 2; i++) {
+                        GameObject.Instantiate(droidPrefab, levelObjects[temp2].transform.position + new Vector3(2f * i, 0, 2f * i), levelObjects[temp2].transform.rotation);
+                    }
+
                     isSpawned = true;
                     dispatch = false;
                 }
                 else if (levelCounter[0] == 3) {
-                    int temp = randGen(0, 0);
-                    GameObject.Instantiate(droidPrefab, levelObjects[temp].transform.position + new Vector3(-2f, 0, -2f), levelObjects[temp].transform.rotation);
-                    GameObject.Instantiate(droidPrefab, levelObjects[temp].transform.position + new Vector3(2f, 0, 2f), levelObjects[temp].transform.rotation);
-                    int temp1 = randGen(temp, 0);
-                    GameObject.Instantiate(droidPrefab, levelObjects[temp1].transform.position + new Vector3(-2f, 0, -2f), levelObjects[temp1].transform.rotation);
-                    GameObject.Instantiate(droidPrefab, levelObjects[temp1].transform.position + new Vector3(2f, 0, 2f), levelObjects[temp1].transform.rotation);
-                    int temp2 = randGen(temp1, temp);
-                    GameObject.Instantiate(droidPrefab, levelObjects[temp2].transform.position + new Vector3(-3f, 0, -3f), levelObjects[temp2].transform.rotation);
-                    GameObject.Instantiate(droidPrefab, levelObjects[temp2].transform.position + new Vector3(3f, 0, 3f), levelObjects[temp2].transform.rotation);
+                    int rand = Random.Range(1, 4);
+                    randGen2(rand);
+                    for (int i = 0; i < 2; i++) {
+                        GameObject.Instantiate(droidPrefab, levelObjects[temp].transform.position + new Vector3(2f * i, 0, 2f * i), levelObjects[temp].transform.rotation);
+                    }
+                    for (int i = 0; i < 2; i++) {
+                        GameObject.Instantiate(droidPrefab, levelObjects[temp1].transform.position + new Vector3(2f * i, 0, 2f * i), levelObjects[temp1].transform.rotation);
+                    }
+                    for (int i = 0; i < 2; i++) {
+                        GameObject.Instantiate(droidPrefab, levelObjects[temp2].transform.position + new Vector3(2f * i, 0, 2f * i), levelObjects[temp2].transform.rotation);
+                    }
                     isSpawned = true;
                     dispatch = false;
                 }
@@ -243,28 +220,28 @@ public class PlayerManager : MonoBehaviour {
             lifeOrb.GetComponent<Renderer>().sharedMaterial.color = Color.cyan;
         }
 
-        isShield = lifeOrb.GetComponent<ShieldScript>().isShield;
-        Debug.Log(isShield);
         if (shield.activeSelf) {
             //isShield = true;
             shieldTimer += Time.deltaTime;
             if (shieldTimer > shieldLim) {
+                shield.GetComponent<AudioSource>().Stop();
+                shield.GetComponent<ParticleSystem>().Stop();
                 shield.SetActive(false);
             }
         }
-        else {
-            isShield = false;
-        }
+        //else {
+        //    isShield = false;
+        //}
         if (isShield) {
             shield.SetActive(true);
             shield.GetComponent<AudioSource>().Play();
             shield.GetComponent<ParticleSystem>().Play();
         }
-        else {
-            shield.SetActive(false);
-            shield.GetComponent<AudioSource>().Stop();
-            shield.GetComponent<ParticleSystem>().Stop();
-        }
+        //else {
+        //    shield.SetActive(false);
+        //    shield.GetComponent<AudioSource>().Stop();
+        //    shield.GetComponent<ParticleSystem>().Stop();
+        //}
 
     }
 
@@ -284,7 +261,36 @@ public class PlayerManager : MonoBehaviour {
         }
         return rand;
     }
-   private bool checkState() {
+    private void randGen2(int rand) {
+        switch (rand) {
+            case 1:
+                temp = list1[0];
+                temp1 = list1[1];
+                temp2 = list1[2];
+                break;
+            case 2:
+                temp = list2[0];
+                temp1 = list2[1];
+                temp2 = list2[2];
+                break;
+            case 3:
+                temp = list3[0];
+                temp1 = list3[1];
+                temp2 = list3[2];
+                break;
+            case 4:
+                temp = list4[0];
+                temp1 = list4[1];
+                temp2 = list4[2];
+                break;
+            default:
+                temp = list4[0];
+                temp1 = list4[1];
+                temp2 = list4[2];
+                break;
+        }
+    }
+    private bool checkState() {
         int cnt = 0;
         for (int i = 1; i < levelCounter.Length; i++) {
             if (levelCounter[i] == 0) {
